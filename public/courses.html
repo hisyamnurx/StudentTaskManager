@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Students — Student Task Manager</title>
+  <title>Courses — Student Task Manager</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
 </head>
-<body>
+<body class="auth-pending">
   <!-- application navbar -->
   <header class="navbar">
     <div class="brand-group">
@@ -52,14 +52,14 @@
             </svg>
             <span>Tasks</span>
           </a>
-          <a href="/courses.html" class="nav-item" data-nav="courses">
+          <a href="/courses.html" class="nav-item active" data-nav="courses">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <span>Courses</span>
           </a>
-          <a href="/students.html" class="nav-item active" data-nav="students">
+          <a href="/students.html" class="nav-item" data-nav="students">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               <circle cx="9" cy="7" r="4" stroke-width="1.8"/>
@@ -67,6 +67,13 @@
               <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <span>Students</span>
+          </a>
+          <a href="/team.html" class="nav-item" data-nav="team">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="8" r="4" stroke-width="1.8"/>
+              <path d="M4 20a8 8 0 0 1 16 0" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>Team Profile</span>
           </a>
         </nav>
       </div>
@@ -83,21 +90,21 @@
       </div>
     </aside>
 
-    <!-- main students content -->
+    <!-- main courses content -->
     <main class="main-content">
       <div class="page-header">
         <div>
-          <h1 class="page-title">Students</h1>
-          <p class="page-subtitle">Manage student records assigned to academic tasks.</p>
+          <h1 class="page-title">Courses</h1>
+          <p class="page-subtitle">Manage academic courses and credit hours (SKS).</p>
         </div>
-        <button id="headerAddStudentBtn" type="button" class="btn btn-primary">+ Add Student</button>
+        <button id="headerAddCourseBtn" type="button" class="btn btn-primary">+ Add Course</button>
       </div>
 
-      <!-- search bar -->
+      <!-- search and sks filter bar -->
       <section class="card">
-        <form id="studentFilterForm" class="filter-bar-inline">
+        <form id="courseFilterForm" class="filter-bar-inline">
           <div class="field field-grow">
-            <label class="field-label" for="studentSearch">Search student</label>
+            <label class="field-label" for="courseSearch">Search course</label>
             <div class="input-wrap">
               <span class="input-icon" aria-hidden="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
@@ -105,52 +112,62 @@
                   <path d="M20 20L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                 </svg>
               </span>
-              <input id="studentSearch" class="input input-with-icon" type="text" placeholder="Search by NIM, full name, or email...">
+              <input id="courseSearch" class="input input-with-icon" type="text" placeholder="Search by course code or name...">
             </div>
+          </div>
+
+          <div class="field field-fixed">
+            <label class="field-label" for="courseSksFilter">Credits (SKS)</label>
+            <select id="courseSksFilter" class="select">
+              <option value="">All SKS</option>
+              <option value="2">2 SKS</option>
+              <option value="3">3 SKS</option>
+              <option value="4">4 SKS</option>
+            </select>
           </div>
 
           <div class="filter-actions">
             <button type="submit" class="btn btn-primary btn-sm">Apply filters</button>
-            <button id="resetStudentFiltersBtn" type="button" class="btn btn-secondary btn-sm">Reset</button>
+            <button id="resetCourseFiltersBtn" type="button" class="btn btn-secondary btn-sm">Reset</button>
           </div>
         </form>
       </section>
 
-      <!-- student list table -->
-      <section class="card" aria-label="Student list">
+      <!-- course list table -->
+      <section class="card" aria-label="Course list">
         <div class="card-header">
-          <h2 class="card-title">Student List</h2>
-          <span id="studentCountBadge" class="badge badge-primary">0 students · In-memory records</span>
+          <h2 class="card-title">Course List</h2>
+          <span id="courseCountBadge" class="badge badge-primary">0 courses</span>
         </div>
         <div class="table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>NIM</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Assigned Tasks</th>
+                <th>Code</th>
+                <th>Course Name</th>
+                <th>SKS</th>
+                <th>Linked Tasks</th>
                 <th>Actions</th>
               </tr>
             </thead>
-            <tbody id="studentsBody">
+            <tbody id="coursesBody">
               <tr>
-                <td colspan="5" class="empty-state">Loading students...</td>
+                <td colspan="5" class="empty-state">Loading courses...</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- add or edit student form -->
-      <section id="studentFormCard" class="card" aria-label="Student form">
+      <!-- add or edit course form -->
+      <section id="courseFormCard" class="card" aria-label="Course form">
         <div class="card-header card-header-subtle">
-          <h2 id="studentFormTitle" class="card-title">Student Form (Add Student)</h2>
-          <span class="header-meta-note">Entity: Student (id, nim, nama, email)</span>
+          <h2 id="courseFormTitle" class="card-title">Course Form (Add Course)</h2>
+          <span class="header-meta-note">Entity: Course (id, kode, nama, sks)</span>
         </div>
 
-        <form id="studentForm" class="form-body" novalidate>
-          <div id="studentFormAlert" class="alert alert-error alert-hidden" role="alert">
+        <form id="courseForm" class="form-body" novalidate>
+          <div id="courseFormAlert" class="alert alert-error alert-hidden" role="alert">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
               <line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -159,28 +176,28 @@
             <span class="alert-text"></span>
           </div>
 
-          <div class="form-row-students">
+          <div class="form-row-courses">
             <div class="field">
-              <label class="field-label" for="studentNim">NIM (nim) *</label>
-              <input id="studentNim" class="input" type="text" placeholder="e.g. 220101006" required>
+              <label class="field-label" for="courseCode">Course Code (kode) *</label>
+              <input id="courseCode" class="input" type="text" placeholder="e.g. IF301" required>
             </div>
 
             <div class="field">
-              <label class="field-label" for="studentName">Full Name (nama) *</label>
-              <input id="studentName" class="input" type="text" placeholder="Enter student full name" required>
+              <label class="field-label" for="courseName">Course Name (nama) *</label>
+              <input id="courseName" class="input" type="text" placeholder="e.g. Cloud Computing" required>
             </div>
 
             <div class="field">
-              <label class="field-label" for="studentEmail">Email (email) *</label>
-              <input id="studentEmail" class="input" type="email" placeholder="student@student.example.ac.id" required>
+              <label class="field-label" for="courseSks">Credits (sks) *</label>
+              <input id="courseSks" class="input" type="number" min="1" max="8" placeholder="3" required>
             </div>
           </div>
 
           <div class="form-footer">
-            <span class="form-note">* Integrity rule: Students still assigned to active tasks cannot be deleted before task relations are resolved.</span>
+            <span class="form-note">* Integrity rule: Courses still linked to active tasks cannot be deleted before task relations are resolved.</span>
             <div class="form-actions">
-              <button id="cancelStudentBtn" type="button" class="btn btn-secondary">Cancel</button>
-              <button id="saveStudentBtn" type="submit" class="btn btn-primary">Save Student</button>
+              <button id="cancelCourseBtn" type="button" class="btn btn-secondary">Cancel</button>
+              <button id="saveCourseBtn" type="submit" class="btn btn-primary">Save Course</button>
             </div>
           </div>
         </form>
@@ -188,6 +205,6 @@
     </main>
   </div>
 
-  <script type="module" src="/js/students.js"></script>
+  <script type="module" src="/js/courses.js"></script>
 </body>
 </html>

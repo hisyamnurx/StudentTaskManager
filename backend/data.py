@@ -1,4 +1,4 @@
-"""in-memory data store and fictitious seed records."""
+"""in-memory data store and fictitious demo seed records."""
 
 from datetime import date, timedelta
 from werkzeug.security import generate_password_hash
@@ -12,39 +12,26 @@ def _iso_offset(days: int) -> str:
 def create_initial_data() -> dict:
     """build fresh initial in-memory lists and dictionaries."""
     return {
-        # authentication accounts are separated from the student entity
+        # public fictitious demo accounts; personal campus credentials are not stored here
         "accounts": [
             {
                 "id": 1,
-                "full_name": "Hisyam Nurdiatmoko",
-                "nim": "103112400049",
-                "email": "hisyamnurdiatmoko@student.telkomuniversity.ac.id",
-                "password_hash": generate_password_hash("assalam5g"),
+                "full_name": "Demo Student",
+                "nim": "220101000",
+                "email": "demo@student.example.ac.id",
+                "password_hash": generate_password_hash("demo12345"),
             },
             {
                 "id": 2,
-                "full_name": "Setyo Nugroho",
-                "nim": "103112400024",
-                "email": "setyon@student.telkomuniversity.ac.id",
-                "password_hash": generate_password_hash("assalam5g"),
-            },
-            {
-                "id": 3,
-                "full_name": "Mohammad Reyhan Aretha Fatin",
-                "nim": "103112400078",
-                "email": "mohammadreyhanaretha@student.telkomuniversity.ac.id",
-                "password_hash": generate_password_hash("assalam5g"),
-            },
-            {
-                "id": 4,
-                "full_name": "Muhammad Faris Rachmadi",
-                "nim": "103112400079",
-                "email": "muhammadfarisrmh@student.telkomuniversity.ac.id",
-                "password_hash": generate_password_hash("assalam5g"),
+                "full_name": "Nadia Rahman",
+                "nim": "220101001",
+                "email": "nadia.rahman@student.example.ac.id",
+                "password_hash": generate_password_hash("demo12345"),
             },
         ],
-        # active user sessions mapped by session token
+        # active and revoked token jtis tracked in-memory per process
         "sessions": {},
+        "revoked_tokens": set(),
         "students": [
             {
                 "id": 1,

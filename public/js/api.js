@@ -65,6 +65,16 @@ export async function requireSession() {
   }
 }
 
+export async function getOptionalSession() {
+  try {
+    const data = await apiRequest("/api/auth/me");
+    return data.user;
+  } catch {
+    clearToken();
+    return null;
+  }
+}
+
 export function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")

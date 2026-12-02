@@ -16,6 +16,8 @@ export async function initAppLayout(activeKey) {
   const user = await requireSession();
   if (!user) return null;
 
+  document.body.classList.remove("auth-pending");
+
   const avatarEl = document.getElementById("navUserAvatar");
   const nameEl = document.getElementById("navUserName");
   if (avatarEl) avatarEl.textContent = getInitials(user.full_name);
